@@ -58,6 +58,34 @@ services:
     restart: unless-stopped
 
   # Specific
+  crowbarr:
+    container_name: crowbarr
+    image: ghcr.io/amanofvaly/crowbarr:latest-cuda
+    ports:
+      - 8449:8449
+    environment:
+      - TZ=Europe/Bratislava
+    volumes:
+      - ./crowbarr/config:/config
+      - movies:/movies
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    user: 1000:1000
+    stop_grace_period: 45s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - media
+    restart: unless-stopped
+
   immich:
     container_name: immich
     image: ghcr.io/imagegenius/immich:cuda # NVIDIA

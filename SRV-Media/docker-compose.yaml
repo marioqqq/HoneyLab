@@ -144,6 +144,30 @@ services:
       - media
     restart: unless-stopped
 
+  subgen:
+    container_name: subgen
+    image: mccloud/subgen:cuda
+    ports:
+      - 9000:9000
+    environment:
+      - TZ=Europe/Bratislava
+      - WHISPER_MODEL=large-v3-turbo
+      - CONCURRENT_TRANSCRIPTIONS=1
+      - TRANSCRIBE_OR_TRANSLATE=transcribe
+      - HF_HUB_DISABLE_XET=1
+    volumes:
+      - ./subgen:/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - media
+    restart: unless-stopped
+
   tdarr:
     container_name: tdarr
     image: ghcr.io/haveagitgat/tdarr:latest

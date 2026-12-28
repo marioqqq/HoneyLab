@@ -1,0 +1,18 @@
+services:
+  octoprint:
+    container_name: octoprint
+    image: octoprint/octoprint:latest
+    ports:
+      - 9000:80
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Bratislava
+    volumes: # not testes in this configuration
+     - ./octoprint/uploads:/octoprint/octoprint/uploads
+     - ./octoprint/plugins:/octoprint/plugins
+    devices:
+     - /dev/ttyACM0:/dev/ttyACM0
+    user: 0:0
+    network_mode: bridge
+    restart: unless-stopped

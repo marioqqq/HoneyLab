@@ -65,6 +65,23 @@ services:
       - management
     restart: unless-stopped
 
+  gitea:
+    container_name: gitea
+    image: docker.gitea.com/gitea:latest
+    ports:
+      - 3080:3000
+      - 222:22
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    volumes:
+      - ./gitea:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - management
+    restart: unless-stopped
+
   homelable-backend:
     container_name: homelable-backend
     image: ghcr.io/pouzor/homelable-backend:latest

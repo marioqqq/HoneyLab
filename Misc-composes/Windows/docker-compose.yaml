@@ -1,0 +1,28 @@
+services:
+  windows:
+    container_name: windows
+    image: dockurr/windows
+    ports:
+      - 8006:8006
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    environment:
+      - VERSION=11
+      - DISK_SIZE=64G
+      - CPU_CORES=8
+      - RAM_SIZE=6G
+      - USERNAME=${USERNAME}
+      - PASSWORD=${PASSWORD}
+      - LANGUAGE=English
+      - REGION=sk-SK
+      - KEYBOARD=en-US
+    volumes:
+      - ./windows:/storage
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    stop_grace_period: 2m
+    network_mode: bridge
+    restart: unless-stopped

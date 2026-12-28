@@ -1,0 +1,15 @@
+services:
+  node-red:
+    container_name: node-red
+    image: nodered/node-red:latest
+    ports:
+      - 1880:1880
+    environment:
+      - UID=1000
+      - GID=1000
+      - TZ=Europe/Bratislava
+    volumes:
+      - ./node-red:/data
+    user: 0:0
+    network_mode: bridge
+    restart: unless-stopped

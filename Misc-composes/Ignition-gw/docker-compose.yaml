@@ -1,0 +1,40 @@
+services:
+  ignition-gateway:
+    container_name: ignition-gateway
+    image: inductiveautomation/ignition:latest
+    ports:
+      - 9088:8088
+      - 9043:8043
+    volumes:
+      - ./ignition/certificates:/usr/local/bin/ignition/data/certificates
+      - ./ignition/db:/usr/local/bin/ignition/data/db
+      - ./ignition/diagnostics:/usr/local/bin/ignition/data/diagnostics
+      - ./ignition/email-profiles:/usr/local/bin/ignition/data/email-profiles
+      - ./ignition/gateway-network:/usr/local/bin/ignition/data/gateway-network
+      - ./ignition/leased-activation:/usr/local/bin/ignition/data/leased-activation
+      - ./ignition/local:/usr/local/bin/ignition/data/local
+      - ./ignition/metricsdb:/usr/local/bin/ignition/data/metricsdb
+      - ./ignition/module-info:/usr/local/bin/ignition/data/module-info
+      - ./ignition/modules:/usr/local/bin/ignition/data/modules
+      - ./ignition/opcua:/usr/local/bin/ignition/data/opcua
+      - ./ignition/projects:/usr/local/bin/ignition/data/projects
+      - ./ignition/sfc:/usr/local/bin/ignition/data/sfc
+    environment:
+      - IGNITION_UID=1000
+      - IGNITION_GID=1000
+      - ACCEPT_IGNITION_EULA=Y
+      - GATEWAY_ADMIN_USERNAME=${GATEWAY_ADMIN_USERNAME}
+      - GATEWAY_ADMIN_PASSWORD=${GATEWAY_ADMIN_PASSWORD}
+      - IGNITION_EDITION=maker # standard / edge / maker
+      - IGNITION_LICENSE_KEY=license-key
+      - IGNITION_ACTIVATION_TOKEN=activation-token
+      - TZ=Europe/Bratislava
+    user: 0:0
+    command: >
+      -n gateway-name
+      -m 1024
+      --
+      wrapper.java.initmemory=1024
+      -Dignition.allowunsignedmodules=true
+    network_mode: bridge
+    restart: unless-stopped

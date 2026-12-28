@@ -60,41 +60,6 @@ services:
       - cloud
     restart: unless-stopped
 
-  kimai:
-    container_name: kimai
-    image: lscr.io/linuxserver/kimai:latest
-    environment:
-      - PUID=1001
-      - PGID=1001
-      - TZ=Europe/Bratislava
-      - DATABASE_URL=mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mariadb/${MYSQL_DATABASE}
-      - TRUSTED_PROXIES=*
-      - APP_SECRET=${APP_SECRET}
-    volumes:
-      - ./kimai:/config
-    depends_on:
-      - mariadb
-    networks:
-      - cloud
-    restart: unless-stopped
-
-  mariadb:
-    container_name: mariadb
-    image: lscr.io/linuxserver/mariadb:latest
-    environment:
-      - PUID=1001
-      - PGID=1001
-      - TZ=Europe/Bratislava
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-    volumes:
-      - ./mariadb:/config
-    networks:
-      - cloud
-    restart: unless-stopped
-
   nginx_proxy_manager:
     container_name: nginx_proxy_manager
     image: jc21/nginx-proxy-manager:latest

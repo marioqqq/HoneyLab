@@ -43,7 +43,7 @@ vms:
     cores: 8
     memory: 8192
     disks:
-      scsi0: local-lvm:64,iothread=1
+      scsi0: local-lvm:96,iothread=1
     mac: XX:XX:XX:XX:XX:XX
 
   - id: 103

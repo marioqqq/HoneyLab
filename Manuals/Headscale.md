@@ -14,7 +14,7 @@ To connect Tailscale container for LAN access, run on Headsclale server
 ```bash
 docker exec headscale headscale preauthkeys create --user id-from-users-list
 ```
-Copy the key to .env file and run the [container](./../SRV-VPN/.env). After that on server side execute these commands.
+Copy the key to .env file and run the [container](./../SRV-NUT/.env). After that on server side execute these commands.
 ```bash
 docker exec headscale headscale nodes list
 docker exec headscale headscale nodes rename new-name -i id-from-nodes-list
